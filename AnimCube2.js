@@ -442,10 +442,6 @@ function AnimCube2(params) {
       // setup demo move sequence
       param = getParameter("demo");
       if (param != null) {
-        // if ("random" == (param))
-        //   param = randMoves(2, randMoveCount);
-        //if (param.indexOf("random") != -1)
-        //  param = param.replace("random", randMoves(2, randMoveCount));
         param = expandRandom(param, 2);
         demoMove = param == ("#") ? move : getMove(param, true);
         if (demoMove.length > 0 && demoMove[0].length > 0)
