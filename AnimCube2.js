@@ -419,9 +419,6 @@ function AnimCube2(params) {
     }
     // setup move sequence (and info texts)
     param = getParameter("move");
-    //if (param && param.indexOf("random") != -1)
-    //  while (param.indexOf("random") != -1)
-    //    param = param.replace("random", randMoves(2, randMoveCount));
     if (param != null)
       param = expandRandom(param, 2);
     if (scramble > 0)
@@ -433,23 +430,13 @@ function AnimCube2(params) {
     if (scramble == 0) {
       param = getParameter("initmove");
       if (param != null) {
-        // if ("random" == (param))
-        //   param = randMoves(2, randMoveCount);
-        //if (param.indexOf("random") != -1)
-        //  while (param.indexOf("random") != -1)
-        //    param = param.replace("random", randMoves(2, randMoveCount));
         param = expandRandom(param, 2);
         initialMove = param == ("#") ? move : getMove(param, false);
       }
       // setup initial reversed move sequence
       param = getParameter("initrevmove");
       if (param != null) {
-        // if ("random" == (param))
-        //   param = randMoves(2, randMoveCount);
-        //if (param.indexOf("random") != -1)
-        //  while (param.indexOf("random") != -1)
-        //    param = param.replace("random", randMoves(2, randMoveCount));
-        param = expandRandom(param, 3);
+        param = expandRandom(param, 2);
         initialReversedMove = param == ("#") ? move : getMove(param, false);
       }
       // setup demo move sequence
@@ -459,7 +446,7 @@ function AnimCube2(params) {
         //   param = randMoves(2, randMoveCount);
         //if (param.indexOf("random") != -1)
         //  param = param.replace("random", randMoves(2, randMoveCount));
-        param = expandRandom(param, 3);
+        param = expandRandom(param, 2);
         demoMove = param == ("#") ? move : getMove(param, true);
         if (demoMove.length > 0 && demoMove[0].length > 0)
           demo = true;
