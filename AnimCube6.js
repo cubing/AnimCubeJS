@@ -418,9 +418,8 @@ function AnimCube6(params) {
     }
     // setup move sequence (and info texts)
     param = getParameter("move");
-    if (param && param.indexOf("random") != -1)
-      while (param.indexOf("random") != -1)
-        param = param.replace("random", randMoves(6, randMoveCount));
+    if (param != null)
+      param = expandRandom(param, 6);
     if (scramble > 0)
       param = randMoves(6, randMoveCount);
     move = (param == null ? [] : getMove(param, true));
@@ -430,30 +429,19 @@ function AnimCube6(params) {
     if (scramble == 0) {
       param = getParameter("initmove");
       if (param != null) {
-        // if ("random" == (param))
-        //   param = randMoves(6, randMoveCount);
-        if (param.indexOf("random") != -1)
-          while (param.indexOf("random") != -1)
-            param = param.replace("random", randMoves(6, randMoveCount));
+        param = expandRandom(param, 6);
         initialMove = param == ("#") ? move : getMove(param, false);
       }
       // setup initial reversed move sequence
       param = getParameter("initrevmove");
       if (param != null) {
-        // if ("random" == (param))
-        //   param = randMoves(6, randMoveCount);
-        if (param.indexOf("random") != -1)
-          while (param.indexOf("random") != -1)
-            param = param.replace("random", randMoves(6, randMoveCount));
+        param = expandRandom(param, 6);
         initialReversedMove = param == ("#") ? move : getMove(param, false);
       }
       // setup demo move sequence
       param = getParameter("demo");
       if (param != null) {
-        // if ("random" == (param))
-        //   param = randMoves(6, randMoveCount);
-        if (param.indexOf("random") != -1)
-          param = param.replace("random", randMoves(6, randMoveCount));
+        param = expandRandom(param, 6);
         demoMove = param == ("#") ? move : getMove(param, true);
         if (demoMove.length > 0 && demoMove[0].length > 0)
           demo = true;
@@ -3015,6 +3003,12 @@ function AnimCube6(params) {
       }
     }
     return (randmoves);
+  }
+
+  function expandRandom(s, size) {
+    // Info boxes {...} are left as they are
+    return s.replace(/\{[^}]*\}?|random/g, (trecho) =>
+      trecho == "random" ? randMoves(size, randMoveCount) : trecho);
   }
 
   var parNode;
