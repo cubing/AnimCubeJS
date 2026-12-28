@@ -19,7 +19,7 @@
  * 15 new functions were added.
  * All modifications and additions are commented.
  *
- * The structure of the original script was also changed to make it easier to read.
+ * The organization of the original script was also changed to make it easier to read.
  * The functions were gathered in groups by similarity.
  * The global variables were also gathered in these groups, except for the default
  * settings and the essential initialization variables.
@@ -1215,6 +1215,7 @@ function AnimCube(params, fixedSize) {
       curInfoText = -1;
   }
 
+  // Modified: info texts have negative codes (-2 or less) instead of 1000 or more in the original scripts
   function realMoveLength(move) {
     var length = 0;
     for (var i = 0; i < move.length; i++)
