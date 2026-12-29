@@ -2013,7 +2013,9 @@ function AnimCube(params, fixedSize) {
         if (i == 0)
           orderMode = (Prod < 0) ? 0 : cubeDim - 1;
         else {
-          if ((Prod > 0 && memProd < 0) || (Prod < 0 && memProd > 0)) {
+          // Zero counts as positive: the observer may be exactly at the plane of a cut.
+          // This applies to all the AnimCubes (all sizes), but the error was seen in the even ones
+          if ((Prod >= 0) != (memProd >= 0)) {
             orderMode = cubeDim - i;
             break;
           }
