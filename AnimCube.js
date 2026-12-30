@@ -2715,8 +2715,6 @@ function AnimCube(params, fixedSize) {
   var offsetX, offsetY;
   var mouseIsDown = false;
   var showContextMenu = true;
-  var divs = document.getElementsByTagName('div');
-  var wrapDiv = (divs.length > 0 && divs[0].className == 'wrap') ? true : false;
   var buttonAction = [-1, 3, 1, -1, 0, 2, 4, -1];
 
   var dragLayers = []; // which layers belongs to dragCorners
@@ -2782,8 +2780,6 @@ function AnimCube(params, fixedSize) {
     e.preventDefault();
     mouseIsDown = true;
     showContextMenu = false;
-    if (typeof e.touches != 'undefined')
-      touchfunc('hidden');
     offsetX = left;
     offsetY = top;
     lastDragX = lastX = getX(e);
@@ -2889,10 +2885,8 @@ function AnimCube(params, fixedSize) {
   }
 
   function mouseup(e) {
-    if (mouseIsDown && typeof e.touches != 'undefined') {
+    if (mouseIsDown && typeof e.touches != 'undefined')
       e.preventDefault();
-      touchfunc('auto');
-    }
     if (mouseIsDown)
       setTimeout(function() {
         showContextMenu = true
@@ -2929,13 +2923,6 @@ function AnimCube(params, fixedSize) {
   function contextmenu(e) {
     if (!showContextMenu)
       e.preventDefault();
-  }
-
-  function touchfunc(s) {
-    if (wrapDiv)
-      divs[0].style.overflow = s;
-    else
-      document.body.style.overflow = s;
   }
 
   function getX(e) {
